@@ -1,23 +1,54 @@
 # Data Assimilation MATLAB Codes
 
-MATLAB demos for chaotic dynamics and data assimilation (Kalman / EKF / 4D-Var).
+MATLAB demos for chaotic dynamics and data assimilation: Lorenz-63, Kalman filtering, RTS smoothing, EKF/EnKF, and multi-step prediction.
 
 ## Layout
 
 | Directory | Contents |
 |-----------|----------|
-| `lorenz/` | Lorenz-63 integration and linearized / sensitivity experiments |
-| `filtering/` | Extended Kalman filter, 4D-Var, and related helper scripts |
+| `config/` | Shared Lorenz / filter parameters (`lorenz_params.m`) |
+| `lorenz/` | Lorenz-63 dynamics, attractor, IC sensitivity |
+| `filtering/` | 1-D KF / RTS / prediction; EKF & EnKF on Lorenz; linear KF helpers |
+
+## Quick start
+
+From the repository root in MATLAB:
+
+```matlab
+addpath('config');
+addpath('lorenz');
+addpath('filtering');
+
+% Dynamics
+lorenz_attractor;
+sensitivity_ic;
+
+% Linear-Gaussian filter / smoother / forecast
+kalman_filter_1d;
+rts_smoother_1d;
+predict_compare_1d;
+
+% Lorenz data assimilation
+ekf_lorenz;
+enkf_lorenz;
+predict_lorenz_ensemble;
+```
+
+Tune defaults in `config/lorenz_params.m` (time step, observation noise, ensemble size, inflation, …).
+
+## Main examples
+
+| Script | Description |
+|--------|-------------|
+| `lorenz/lorenz_attractor.m` | Integrate and plot the Lorenz butterfly |
+| `lorenz/sensitivity_ic.m` | Exponential separation of nearby ICs |
+| `filtering/kalman_filter_1d.m` | Scalar linear Kalman filter |
+| `filtering/rts_smoother_1d.m` | Rauch–Tung–Striebel smoother vs filter |
+| `filtering/predict_compare_1d.m` | Open-loop forecast RMSE vs lead time |
+| `filtering/ekf_lorenz.m` | Extended KF on Lorenz (observe \(x\)) |
+| `filtering/enkf_lorenz.m` | Ensemble KF + inflation |
+| `filtering/predict_lorenz_ensemble.m` | Ensemble forecast after EnKF spin-up |
 
 ## Requirements
 
-MATLAB with `ode45` (and standard linear algebra). No toolboxes required beyond core MATLAB for most scripts.
-
-## Notes
-
-Scripts under `filtering/` call local helpers such as `f1.m`–`f4.m`; run them with that folder on the MATLAB path:
-
-```matlab
-addpath('lorenz');
-addpath('filtering');
-```
+MATLAB with core ODE / linear algebra support (`ode45` optional for older scripts; RK4 helpers are included).
