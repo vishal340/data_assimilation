@@ -9,6 +9,7 @@ MATLAB demos for chaotic dynamics and data assimilation: Lorenz-63, Kalman filte
 | `config/` | Shared Lorenz / filter parameters (`lorenz_params.m`) |
 | `lorenz/` | Lorenz-63 dynamics, attractor, IC sensitivity |
 | `filtering/` | 1-D KF / RTS / prediction; EKF & EnKF on Lorenz; linear KF helpers |
+| `docs/` | Problem sets and written reports |
 
 ## Quick start
 
@@ -48,6 +49,17 @@ Tune defaults in `config/lorenz_params.m` (time step, observation noise, ensembl
 | `filtering/ekf_lorenz.m` | Extended KF on Lorenz (observe \(x\)) |
 | `filtering/enkf_lorenz.m` | Ensemble KF + inflation |
 | `filtering/predict_lorenz_ensemble.m` | Ensemble forecast after EnKF spin-up |
+
+
+
+## Problem sets and reports
+
+| Path | Description |
+|------|-------------|
+| `docs/lorenz/problem_set.pdf` | Lorenz / chaotic dynamics problem set |
+| `docs/lorenz/report.docx` | Written report for the Lorenz exercises |
+| `docs/filtering/problem_set.pdf` | Kalman / EKF / 4D-Var problem set |
+| `docs/filtering/report.pdf` | Written report for the filtering exercises |
 
 ## Requirements
 
