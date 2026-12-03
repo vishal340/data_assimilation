@@ -1,12 +1,23 @@
-# Data Assimilation — MATLAB codes
+# Data Assimilation MATLAB Codes
 
-MATLAB sources from IISc Data Assimilation course assignments.
+MATLAB demos for chaotic dynamics and data assimilation (Kalman / EKF / 4D-Var).
 
 ## Layout
 
-- `assignment2/` — Lorenz system and linearized Lorenz (`ode45` demos)
-- `assignment3/` — Kalman / EKF / 4D-Var related assignment scripts
+| Directory | Contents |
+|-----------|----------|
+| `lorenz/` | Lorenz-63 integration and linearized / sensitivity experiments |
+| `filtering/` | Extended Kalman filter, 4D-Var, and related helper scripts |
 
-## Origin
+## Requirements
 
-Copied from the course folder assignments 2 and 3 (`.m` files only).
+MATLAB with `ode45` (and standard linear algebra). No toolboxes required beyond core MATLAB for most scripts.
+
+## Notes
+
+Scripts under `filtering/` call local helpers such as `f1.m`–`f4.m`; run them with that folder on the MATLAB path:
+
+```matlab
+addpath('lorenz');
+addpath('filtering');
+```
